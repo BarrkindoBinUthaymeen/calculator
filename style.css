@@ -1,0 +1,157 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+/* --- Calculator Container --- */
+.calculator {
+    background: #2d2d2d;
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+    padding: 25px;
+    width: 100%;
+    max-width: 350px;
+}
+/* --- Display Area --- */
+.display {
+    background: #1a1a1a;
+    color: #fff;
+    font-size: 2.5em;
+    text-align: right;
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    min-height: 80px;
+    word-wrap: break-word;
+    overflow: hidden;
+}
+
+.buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+
+button {
+    padding: 25px;
+    font-size: 1.5em;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-weight: 600;
+}
+
+button:hover {
+    transform: scale(1.05);
+}
+
+button:active {
+    transform: scale(0.95);
+}
+
+.number {
+    background: #505050;
+    color: white;
+}
+
+.number:hover {
+    background: #606060;
+}
+
+.operator {
+    background: #ff9500;
+    color: white;
+}
+
+.operator:hover {
+    background: #ffaa33;
+}
+
+.equals {
+    background: #4caf50;
+    color: white;
+    grid-column: span 2;
+}
+
+.equals:hover {
+    background: #5cbf60;
+}
+
+.clear {
+    background: #f44336;
+    color: white;
+    grid-column: span 2;
+}
+
+.clear:hover {
+    background: #ff5544;
+}
+
+.zero {
+    grid-column: span 2;
+}
+
+
+/*
+|--------------------------------------------------
+| MEDIA QUERIES FOR RESPONSIVENESS
+|--------------------------------------------------
+*/
+
+/* Adjustments for extra small screens (e.g., small phones, width < 300px) */
+@media (max-width: 457px) {
+    .calculator {
+        /* Reduce overall padding */
+        padding: 15px;
+        border-radius: 15px;
+    }
+
+    .display {
+        /* Reduce font size and padding for smaller display space */
+        font-size: 2em;
+        padding: 15px;
+        min-height: 65px;
+    }
+
+    .buttons {
+        gap: 8px; /* Reduce gap between buttons */
+    }
+
+    button {
+        /* Make buttons slightly less padded on small screens */
+        padding: 20px;
+        font-size: 1.3em;
+    }
+}
+
+/* Adjustments for larger screens (e.g., tablets and desktops) */
+@media (min-width: 600px) {
+    .calculator {
+        /* Increase max width slightly for better viewing on tablets */
+        max-width: 400px;
+        padding: 30px;
+    }
+
+    .display {
+        /* Slightly larger font on bigger screens */
+        font-size: 3em;
+        padding: 25px;
+    }
+
+    button {
+        /* Slightly more padding on larger screens */
+        padding: 30px;
+        font-size: 1.6em;
+    }
+}
